@@ -61,7 +61,7 @@ python scripts/train_rl_sac.py \
   --save checkpoints/v_sign/latest
 ```
 For long runs, prefer the managed launchers:
-- `scripts/launch_train.sh <gesture> [extra args]` – nohup background run with log files under `/proj/.../mujosign_logs/`.
+- `scripts/launch_train.sh <gesture> [extra args]` – nohup background run with log files under `runs/<gesture>/<timestamp>/logs/`.
 - `scripts/launch_train_foreground.sh <gesture>` – foreground run sharing the same defaults.
 - `scripts/gesture_and_train.sh <gesture> "<description>"` – one-shot LLM spec generation followed by foreground SAC training.
 

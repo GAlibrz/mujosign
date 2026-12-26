@@ -7,8 +7,16 @@ name = "mujosign"
 version = "0.0.1"
 description = "Gesture to muscle activation library on MyoSuite"
 readme = "README.md"
-requires-python = ">=3.8"
-dependencies = []
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "gymnasium",
+  "mujoco",
+  "myosuite",
+  "pyyaml",
+  "jsonschema",
+  "imageio",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

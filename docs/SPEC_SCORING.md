@@ -1,6 +1,6 @@
 # Scoring Specification
 
-`src/mujosign/scoring.py` currently implements the **pose error** term and returns placeholders for the other buckets so that the API shape stays stable as we grow the metric set. The function is deterministic and side-effect free: supplying the same spec and joint-angle dictionary always yields the same numeric breakdown.
+`src/mujosign/scoring.py` implements pose, relation, contact, orientation, effort, smoothness, ROM, and stability terms. The function is deterministic for a given spec and simulator snapshot. Legacy callers may still pass a bare joint-angle dictionary; contact, relation, and effort terms then use whatever geometry is present and otherwise contribute only when the spec asks for them.
 
 ## Inputs from Simulation
 

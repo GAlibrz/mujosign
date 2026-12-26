@@ -36,7 +36,10 @@ def iter_json_files(path: Path):
             yield path
         return
     if path.is_dir():
-        yield from sorted(p for p in path.glob("*.json") if p.is_file())
+        yield from sorted(
+            p for p in path.rglob("*.json")
+            if p.is_file() and p.name not in {"index.json"}
+        )
 
 
 def pretty_error(error: js_exc.ValidationError, file: Path) -> str:

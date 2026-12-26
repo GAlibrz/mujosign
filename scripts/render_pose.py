@@ -178,8 +178,9 @@ def main():
     # Score if spec available
     if spec_path.exists():
         spec = json.loads(spec_path.read_text())
+        from mujosign.scoring import score_adapter
         angles_deg = adapter.get_joint_angles_deg()
-        breakdown = score(angles_deg, spec)
+        breakdown = score_adapter(adapter, spec, activations=action)
         print("angles_deg:", angles_deg)
         print(f"[replay] {args.env_id} {spec.get('gesture','?')} :: total={breakdown['total']:.3f}  pose={breakdown['pose_error']:.3f}")
     else:

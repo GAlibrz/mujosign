@@ -3,13 +3,17 @@ numpy
 gymnasium
 mujoco
 myosuite
+scipy
 
 # Docs / parsing / configs
 pyyaml
 jsonschema
 
-# Rendering / images
+# Rendering / images / plots
 imageio
+imageio-ffmpeg
+pillow
+matplotlib
 
 # Dev / testing
 pytest
