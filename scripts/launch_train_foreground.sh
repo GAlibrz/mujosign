@@ -1,31 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# -------- args --------
 GESTURE="${1:?usage: $0 <gesture> [extra-args...]}"
 shift || true
 EXTRA_ARGS=("$@")
 
-# -------- conda + env --------
-export PATH="/proj/ciptmp/${USER}/conda/bin:${PATH}"
-if [[ -f "/proj/ciptmp/${USER}/conda/etc/profile.d/conda.sh" ]]; then
-  # shellcheck disable=SC1091
-  source "/proj/ciptmp/${USER}/conda/etc/profile.d/conda.sh"
-fi
-hash -r || true
-conda activate "/proj/ciptmp/${USER}/envs/myosuite310"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
 
-export MUJOCO_GL=egl
-export CUDA_VISIBLE_DEVICES=0
+if [[ -n "${MUJOSIGN_CONDA_ENV:-}" ]]; then
+  if [[ -f "${CONDA_ROOT:-$HOME/miniconda3}/etc/profile.d/conda.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${CONDA_ROOT:-$HOME/miniconda3}/etc/profile.d/conda.sh"
+    conda activate "${MUJOSIGN_CONDA_ENV}"
+  fi
+fi
+
+PYTHON_BIN="${MUJOSIGN_PYTHON:-python}"
+export MUJOCO_GL="${MUJOCO_GL:-egl}"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 ulimit -n 4096 || true
 
-# -------- folders --------
 RUN_ID="$(date +%Y%m%d-%H%M%S)"
 BASE_DIR="$PWD/runs/$GESTURE/$RUN_ID"
 CKPT_DIR="$BASE_DIR/checkpoints"
 
-mkdir -p "$CKPT_DIR"
-mkdir -p "runs/$GESTURE"
+mkdir -p "$CKPT_DIR" "runs/$GESTURE"
 ln -sfn "$BASE_DIR" "runs/$GESTURE/latest"
 
 SAVE_BASE="$CKPT_DIR/checkpoint"
@@ -35,14 +35,10 @@ if [[ -f "${SAVE_BASE}.zip" ]]; then
   RESUME_ARGS+=(--resume)
 fi
 
-# -------- launch (FOREGROUND) --------
 echo "[launch] gesture=${GESTURE}"
 echo "  BASE_DIR: $BASE_DIR"
-echo "  CKPT_DIR: $CKPT_DIR"
-echo "  TRACES:   $BASE_DIR/traces"
-echo
 
-python -u scripts/train_rl_sac.py \
+"$PYTHON_BIN" -u scripts/train_rl_sac.py \
   --env-id myoHandPoseFixed-v0 \
   --specs "gestures/${GESTURE}.json" \
   --total-steps 20000 \
@@ -55,6 +51,6 @@ python -u scripts/train_rl_sac.py \
   --eval-horizon 1 \
   --eval-interval 200 \
   --lam-effort 0.0 \
-  --lam-smooth 0.0
+  --lam-smooth 0.0 \
   "${RESUME_ARGS[@]}" \
   "${EXTRA_ARGS[@]}"

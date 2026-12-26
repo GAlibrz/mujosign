@@ -1,0 +1,545 @@
+{
+  "gesture": "asl_z",
+  "letter": "Z",
+  "handedness": "right",
+  "model": "myoHand",
+  "joints": {
+    "index_MCP_flex": {
+      "target": 5,
+      "tolerance": 16,
+      "weight": 1.3
+    },
+    "index_PIP_flex": {
+      "target": 5,
+      "tolerance": 16,
+      "weight": 1.3
+    },
+    "index_DIP_flex": {
+      "target": 5,
+      "tolerance": 16,
+      "weight": 1.3
+    },
+    "middle_MCP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "middle_PIP_flex": {
+      "target": 70,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "middle_DIP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "ring_MCP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "ring_PIP_flex": {
+      "target": 70,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "ring_DIP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "little_MCP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "little_PIP_flex": {
+      "target": 70,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "little_DIP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.0
+    },
+    "thumb_CMC_flex": {
+      "target": 5,
+      "tolerance": 18,
+      "weight": 1.1
+    },
+    "thumb_CMC_abd": {
+      "target": 25,
+      "tolerance": 18,
+      "weight": 1.1
+    },
+    "thumb_MCP_flex": {
+      "target": 20,
+      "tolerance": 18,
+      "weight": 1.1
+    },
+    "thumb_IP_flex": {
+      "target": 15,
+      "tolerance": 18,
+      "weight": 1.1
+    },
+    "index_MCP_abd": {
+      "target": 4,
+      "tolerance": 10,
+      "weight": 0.5
+    },
+    "middle_MCP_abd": {
+      "target": 0,
+      "tolerance": 10,
+      "weight": 0.5
+    },
+    "ring_MCP_abd": {
+      "target": -2,
+      "tolerance": 10,
+      "weight": 0.5
+    },
+    "little_MCP_abd": {
+      "target": -4,
+      "tolerance": 10,
+      "weight": 0.5
+    },
+    "wrist_pitch": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.35
+    },
+    "wrist_yaw": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.35
+    }
+  },
+  "relations": {},
+  "contacts": {
+    "require": [],
+    "forbid": []
+  },
+  "orientation": {
+    "wrist_pitch_deg": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.4
+    },
+    "wrist_yaw_deg": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.4
+    },
+    "palm_normal_world": "forward",
+    "palm_normal_tolerance_deg": 35
+  },
+  "stability": {
+    "hold_steps": 40,
+    "max_joint_drift_deg": 6,
+    "max_tip_drift_mm": 6
+  },
+  "weights": {
+    "pose_error": 1.0,
+    "relation_error": 1.2,
+    "contact_error": 1.6,
+    "orientation_error": 0.4,
+    "effort": 0.02,
+    "smoothness": 0.005,
+    "rom_violation": 50.0,
+    "tendon_violation": 10.0,
+    "stability_violation": 20.0
+  },
+  "notes": "Dynamic Z: index finger traces a Z in the air.",
+  "dynamic": true,
+  "keyframes": [
+    {
+      "t": 0.0,
+      "hold_steps": 16,
+      "notes": "index point, start of Z",
+      "joints": {
+        "index_MCP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_PIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_DIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "middle_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "thumb_CMC_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_CMC_abd": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_MCP_flex": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_IP_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "wrist_pitch": {
+          "target": 0,
+          "tolerance": 20,
+          "weight": 0.35
+        },
+        "wrist_yaw": {
+          "target": -15,
+          "tolerance": 20,
+          "weight": 0.35
+        }
+      }
+    },
+    {
+      "t": 0.33,
+      "hold_steps": 12,
+      "notes": "across",
+      "joints": {
+        "index_MCP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_PIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_DIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "middle_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "thumb_CMC_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_CMC_abd": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_MCP_flex": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_IP_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "wrist_pitch": {
+          "target": 0,
+          "tolerance": 20,
+          "weight": 0.35
+        },
+        "wrist_yaw": {
+          "target": 15,
+          "tolerance": 20,
+          "weight": 0.35
+        }
+      }
+    },
+    {
+      "t": 0.66,
+      "hold_steps": 12,
+      "notes": "diagonal",
+      "joints": {
+        "index_MCP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_PIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_DIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "middle_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "thumb_CMC_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_CMC_abd": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_MCP_flex": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_IP_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "wrist_pitch": {
+          "target": 15,
+          "tolerance": 20,
+          "weight": 0.35
+        },
+        "wrist_yaw": {
+          "target": -10,
+          "tolerance": 20,
+          "weight": 0.35
+        }
+      }
+    },
+    {
+      "t": 1.0,
+      "hold_steps": 16,
+      "notes": "across bottom",
+      "joints": {
+        "index_MCP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_PIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "index_DIP_flex": {
+          "target": 5,
+          "tolerance": 16,
+          "weight": 1.0
+        },
+        "middle_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "middle_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "ring_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_MCP_flex": {
+          "target": 75,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_PIP_flex": {
+          "target": 85,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "little_DIP_flex": {
+          "target": 60,
+          "tolerance": 18,
+          "weight": 0.9
+        },
+        "thumb_CMC_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_CMC_abd": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_MCP_flex": {
+          "target": 15,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "thumb_IP_flex": {
+          "target": 10,
+          "tolerance": 18,
+          "weight": 1.0
+        },
+        "wrist_pitch": {
+          "target": 10,
+          "tolerance": 20,
+          "weight": 0.35
+        },
+        "wrist_yaw": {
+          "target": 15,
+          "tolerance": 20,
+          "weight": 0.35
+        }
+      }
+    }
+  ]
+}

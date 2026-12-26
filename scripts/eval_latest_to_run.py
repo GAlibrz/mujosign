@@ -15,7 +15,7 @@ import myosuite, mujoco  # noqa: F401
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/proj/ciptmp/ry14vuci/mujosign_ckpts/v_sign_sac/latest.zip")
+    ap.add_argument("--ckpt", default="checkpoints/v_sign/latest.zip")
     ap.add_argument("--env-id", default="myoHandPoseFixed-v0")
     ap.add_argument("--spec",   default="gestures/v_sign.json")
     ap.add_argument("--library-root", default="library")

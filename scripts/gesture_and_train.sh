@@ -18,7 +18,7 @@ EXTRA_TRAIN_ARGS=("$@")
 
 # -------- paths --------
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PY="/proj/ciptmp/${USER}/envs/myosuite310/bin/python"   # pinned interpreter
+PY="${MUJOSIGN_PYTHON:-python}"
 GESTURES_DIR="${REPO_ROOT}/gestures"
 
 # -------- load .env for OPENAI_API_KEY (if present) --------

@@ -50,12 +50,19 @@ def main():
         else:
             opt_kwargs = json.loads(p.read_text())
 
+    from mujosign.scoring import score_adapter
     best_a, breakdown, angles_deg = solver(
         adapter=adapter,
         spec=spec,
         scoring_fn=score,
         **opt_kwargs,
     )
+    # Re-score the settled pose with the full snapshot so contact/effort terms are populated.
+    adapter.reset()
+    for _ in range(int(opt_kwargs.get("steps_per_eval", 30))):
+        adapter.step(best_a)
+    breakdown = score_adapter(adapter, spec, activations=best_a)
+    angles_deg = adapter.get_joint_angles_deg()
     activation_vec = best_a.tolist()
 
     print("angles_deg:", angles_deg)

@@ -154,6 +154,30 @@
         "stability_violation": { "type": "number", "minimum": 0 }
       }
     },
-    "notes": { "type": "string" }
+    "notes": { "type": "string" },
+    "letter": {
+      "type": "string",
+      "pattern": "^[A-Z]$",
+      "description": "Optional ASL fingerspelling letter."
+    },
+    "dynamic": {
+      "type": "boolean",
+      "default": false
+    },
+    "keyframes": {
+      "type": "array",
+      "description": "Optional trajectory keyframes for dynamic letters such as J and Z.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["t"],
+        "properties": {
+          "t": { "type": "number", "minimum": 0, "maximum": 1 },
+          "hold_steps": { "type": "integer", "minimum": 1 },
+          "joints": { "type": "object" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
   }
 }

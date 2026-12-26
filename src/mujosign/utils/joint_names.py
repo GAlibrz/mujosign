@@ -1,91 +1,117 @@
+# SPDX-License-Identifier: MIT
 from __future__ import annotations
+
 import json
 from pathlib import Path
-from typing import List, Optional
-# Mapping from our GestureSpec DOF names → actual model joint names (as in joint_names.json).
-# This file is the single source of truth for naming.
+from typing import Iterable, List, Optional, Sequence
+
+# Mapping from GestureSpec DOF names → MyoSuite myoHand joint names.
+# MyoSuite 2 used unsuffixed names (`mcp2_flexion`); MyoSuite 3 uses a
+# laterality suffix (`mcp2_flexion_r`). The adapter resolves both.
 #
-# Notes:
-# - Finger numbering in your model:
-#     2 = index, 3 = middle, 4 = ring, 5 = little
-# - 'pm#_flexion' ≈ PIP flexion, 'md#_flexion' ≈ DIP flexion.
-# - Wrist: model exposes 'flexion' and 'deviation' (no explicit yaw/pitch),
-#   we alias: wrist_pitch → flexion, wrist_yaw → deviation.
+# Finger numbering: 2 = index, 3 = middle, 4 = ring, 5 = little.
+# Wrist: model exposes flexion / deviation; spec aliases pitch / yaw.
 
 DOF_MAP = {
     # Index
     "index_MCP_flex": "mcp2_flexion",
-    "index_PIP_flex": "pm2_flexion",   # proximal interphalangeal
-    "index_DIP_flex": "md2_flexion",   # distal interphalangeal
-
+    "index_PIP_flex": "pm2_flexion",
+    "index_DIP_flex": "md2_flexion",
+    "index_MCP_abd": "mcp2_abduction",
     # Middle
     "middle_MCP_flex": "mcp3_flexion",
     "middle_PIP_flex": "pm3_flexion",
     "middle_DIP_flex": "md3_flexion",
-
+    "middle_MCP_abd": "mcp3_abduction",
     # Ring
     "ring_MCP_flex": "mcp4_flexion",
     "ring_PIP_flex": "pm4_flexion",
     "ring_DIP_flex": "md4_flexion",
-
+    "ring_MCP_abd": "mcp4_abduction",
     # Little
     "little_MCP_flex": "mcp5_flexion",
     "little_PIP_flex": "pm5_flexion",
     "little_DIP_flex": "md5_flexion",
-
+    "little_MCP_abd": "mcp5_abduction",
     # Thumb
     "thumb_CMC_flex": "cmc_flexion",
+    "thumb_CMC_abd": "cmc_abduction",
     "thumb_MCP_flex": "mp_flexion",
-    "thumb_IP_flex":  "ip_flexion",
-
-    # Wrist aliases (spec uses pitch/yaw; model uses flexion/deviation)
+    "thumb_IP_flex": "ip_flexion",
+    # Wrist aliases
     "wrist_pitch": "flexion",
-    "wrist_yaw":   "deviation",
+    "wrist_yaw": "deviation",
+    "wrist_pro_sup": "pro_sup",
 }
 
-# Optional additional DOFs we might use later (uncomment if referenced by specs)
-# DOF_MAP.update({
-#     "thumb_CMC_abduction": "cmc_abduction",
-#     "index_MCP_abduction": "mcp2_abduction",
-#     "middle_MCP_abduction": "mcp3_abduction",
-#     "ring_MCP_abduction": "mcp4_abduction",
-#     "little_MCP_abduction": "mcp5_abduction",
-# })
-
-# Fingertip sites to use when computing relations (tip distances, etc.)
-# Prefer actual tip sites (not the *_target ones).
 TIP_SITES = {
-    "thumb_tip":  "THtip",
-    "index_tip":  "IFtip",
+    "thumb_tip": "THtip",
+    "index_tip": "IFtip",
     "middle_tip": "MFtip",
-    "ring_tip":   "RFtip",
+    "ring_tip": "RFtip",
     "little_tip": "LFtip",
 }
 
-# Palm site: the dump didn’t show a palm site. Leave None for now.
-# If later find a site representing the palm frame, set PALM_SITE = "palm"
-# and the orientation scorer can use it; otherwise compute a proxy normal.
-PALM_SITE = None  # e.g., "palm" / "hand_root" if present in site_names.json
+PALM_SITE = "S_grasp"
+PALM_BODY = "capitate"
+INDEX_MCP_BODY = "secondmc"
+MIDDLE_MCP_BODY = "thirdmc"
+LITTLE_MCP_BODY = "fifthmc"
 
-# Default location where scripts/inspect_names.py wrote names
+# Canonical 39-muscle order used by myoHand (unsuffixed). Adapter / discovery
+# may append `_r`.
+DEFAULT_MUSCLE_ORDER = [
+    "ECRL", "ECRB", "ECU", "FCR", "FCU", "PL", "PT", "PQ",
+    "FDS5", "FDS4", "FDS3", "FDS2", "FDP5", "FDP4", "FDP3", "FDP2",
+    "EDC5", "EDC4", "EDC3", "EDC2", "EDM", "EIP", "EPL", "EPB",
+    "FPL", "APL", "OP",
+    "RI2", "LU_RB2", "UI_UB2", "RI3", "LU_RB3", "UI_UB3",
+    "RI4", "LU_RB4", "UI_UB4", "RI5", "LU_RB5", "UI_UB5",
+]
+
 _DISCOVERY_ROOT = Path("assets/discovery")
+_LATERALITY_SUFFIXES = ("_r", "_l", "")
+
+
+def strip_laterality(name: str) -> str:
+    if name.endswith("_r") or name.endswith("_l"):
+        return name[:-2]
+    return name
+
+
+def resolve_model_name(requested: str, available: Iterable[str]) -> Optional[str]:
+    """Match a spec/model name against live names, with optional `_r`/`_l`."""
+    names = list(available)
+    lookup = {n: n for n in names}
+    if requested in lookup:
+        return requested
+    for suf in _LATERALITY_SUFFIXES:
+        cand = f"{requested}{suf}" if suf else requested
+        if cand in lookup:
+            return cand
+    stripped = strip_laterality(requested)
+    for n in names:
+        if strip_laterality(n) == stripped:
+            return n
+    return None
+
 
 def load_muscle_order(env_id: str = "myoHandPoseFixed-v0") -> List[str]:
     """
     Preferred: read actuator_names.json produced by scripts/inspect_names.py.
-    Fallback: raise a clear error so you remember to run discovery once.
+    Fallback: canonical myoHand 39-muscle list so unit tests and first-run
+    CLIs still work before discovery is regenerated.
     """
     path = _DISCOVERY_ROOT / env_id / "actuator_names.json"
-    if not path.exists():
-        raise FileNotFoundError(
-            f"actuator_names.json not found at {path}. "
-            "Run: python scripts/inspect_names.py --env-id {env_id}"
-        )
-    names = json.loads(path.read_text())
-    if not isinstance(names, list) or not names:
-        raise ValueError(f"Invalid/empty actuator_names.json at {path}")
-    return [str(n) for n in names]
+    if path.exists():
+        names = json.loads(path.read_text())
+        if isinstance(names, list) and names:
+            return [str(n) for n in names]
+    return list(DEFAULT_MUSCLE_ORDER)
 
-# Keep a module-level alias if you want quick access:
-# (Optional: set to None and always call load_muscle_order in code.)
+
+def canonical_muscle_names(names: Sequence[str]) -> List[str]:
+    return [strip_laterality(str(n)) for n in names]
+
+
 MUSCLE_ORDER: Optional[List[str]] = None

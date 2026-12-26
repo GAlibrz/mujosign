@@ -180,9 +180,9 @@ class PoseActivationEnv(gym.Env):
             if terminated or truncated:
                 self._adapter.reset()
 
-        # score current state vs spec
-        angles_deg = self._adapter.get_joint_angles_deg()
-        breakdown = scoring_fn(angles_deg, self._spec)
+        # score current state vs spec (full biomechanical snapshot)
+        snap = self._adapter.snapshot(activations=a)
+        breakdown = scoring_fn(snap, self._spec, activations=a, prev_activations=self._a_prev)
         total = float(breakdown["total"])
 
         # reward shaping

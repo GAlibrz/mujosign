@@ -1,0 +1,135 @@
+{
+  "gesture": "asl_x",
+  "letter": "X",
+  "handedness": "right",
+  "model": "myoHand",
+  "joints": {
+    "index_MCP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.3
+    },
+    "index_PIP_flex": {
+      "target": 70,
+      "tolerance": 18,
+      "weight": 1.3
+    },
+    "index_DIP_flex": {
+      "target": 40,
+      "tolerance": 18,
+      "weight": 1.3
+    },
+    "middle_MCP_flex": {
+      "target": 75,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "middle_PIP_flex": {
+      "target": 85,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "middle_DIP_flex": {
+      "target": 60,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "ring_MCP_flex": {
+      "target": 75,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "ring_PIP_flex": {
+      "target": 85,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "ring_DIP_flex": {
+      "target": 60,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "little_MCP_flex": {
+      "target": 75,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "little_PIP_flex": {
+      "target": 85,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "little_DIP_flex": {
+      "target": 60,
+      "tolerance": 18,
+      "weight": 0.9
+    },
+    "thumb_CMC_flex": {
+      "target": 18,
+      "tolerance": 18,
+      "weight": 0.8
+    },
+    "thumb_CMC_abd": {
+      "target": 10,
+      "tolerance": 18,
+      "weight": 0.8
+    },
+    "thumb_MCP_flex": {
+      "target": 22,
+      "tolerance": 18,
+      "weight": 0.8
+    },
+    "thumb_IP_flex": {
+      "target": 12,
+      "tolerance": 18,
+      "weight": 0.8
+    },
+    "wrist_pitch": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.35
+    },
+    "wrist_yaw": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.35
+    }
+  },
+  "relations": {},
+  "contacts": {
+    "require": [],
+    "forbid": []
+  },
+  "orientation": {
+    "wrist_pitch_deg": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.4
+    },
+    "wrist_yaw_deg": {
+      "target": 0,
+      "tolerance": 20,
+      "weight": 0.4
+    },
+    "palm_normal_world": "forward",
+    "palm_normal_tolerance_deg": 35
+  },
+  "stability": {
+    "hold_steps": 40,
+    "max_joint_drift_deg": 6,
+    "max_tip_drift_mm": 6
+  },
+  "weights": {
+    "pose_error": 1.0,
+    "relation_error": 1.2,
+    "contact_error": 1.6,
+    "orientation_error": 0.4,
+    "effort": 0.02,
+    "smoothness": 0.005,
+    "rom_violation": 50.0,
+    "tendon_violation": 10.0,
+    "stability_violation": 20.0
+  },
+  "notes": "Index finger hooked at the PIP; other fingers closed.",
+  "dynamic": false
+}

@@ -5,10 +5,16 @@ __pycache__/
 *.pyd
 *.so
 *.dll
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual envs
 .venv/
 venv/
+env/
 .env
 .env.*
 
@@ -25,36 +31,44 @@ pip-wheel-metadata/
 
 # --- OS / editor cruft ---
 .DS_Store
+**/.DS_Store
 Thumbs.db
 .idea/
 .vscode/
 *.swp
 *~
-.DS_Store
 
-# --- Project specific ---
-# Simulation outputs and discovery dumps
-assets/discovery/**
-
-# Gesture libraries (produced runs, artifacts, thumbs)
+# --- Simulation outputs ---
 library/**
-
-# Reports (metrics.csv, summary.md, thumbs, plots)
 reports/**
-
-# Logs
+outputs/**
+renders/**
 logs/**
+runs/**
+checkpoints/**
 *.log
+*.out
+nohup.out
+train.out
+progress.csv
+MUJOCO_LOG.TXT
+
+# Traces and TensorBoard
+traces/
+**/traces/
+latest_run_logs/
+**/events.out.tfevents*
+**/*.tfevents*
+*.npz
 
 # Generated configs / temporary files
 configs/*.local.yaml
 
-# --- Data cache (if you add later) ---
+# Data cache
 data/cache/**
 
-runs/
+# Cluster leftovers
 /proj/
+
+# Archives
 *.zip
-*.npz
-*.log
-traces/

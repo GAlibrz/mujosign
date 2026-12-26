@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-import os, argparse, json, csv
+import os, argparse, json, csv, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import numpy as np
 import gymnasium as gym
@@ -67,8 +69,8 @@ def main():
         os.environ["MUJOCO_GL"] = args.gl
 
     env = gym.make(args.env_id)
-    sim = env.unwrapped.sim
-    m, d = sim.model, sim.data
+    from mujosign.sim_adapter import _native_model_data, _collect_names
+    m, d = _native_model_data(env)
 
     outdir = Path(args.outdir) / args.env_id
     outdir.mkdir(parents=True, exist_ok=True)
@@ -88,13 +90,19 @@ def main():
     with (outdir / "model_summary.json").open("w") as f:
         json.dump(summary, f, indent=2)
 
-    # --- robust name extraction ---
-    joints   = _names_from_adr(m, "name_jntadr",      summary["njnt"])
-    sites    = _names_from_adr(m, "name_siteadr",     summary["nsite"])
-    acts     = _names_from_adr(m, "name_actuatoradr", summary["nu"])
-    tendons  = _names_from_adr(m, "name_tendonadr",   summary["ntendon"])
-    bodies   = _names_from_adr(m, "name_bodyadr",     summary["nbody"])
-    geoms    = _names_from_adr(m, "name_geomadr",     summary["ngeom"])
+    # --- robust name extraction (MyoSuite 2 buffers or native MuJoCo) ---
+    joints   = _collect_names(m, "joint", summary["njnt"]) or _names_from_adr(m, "name_jntadr", summary["njnt"])
+    sites    = _collect_names(m, "site", summary["nsite"]) or _names_from_adr(m, "name_siteadr", summary["nsite"])
+    acts     = _collect_names(m, "actuator", summary["nu"]) or _names_from_adr(m, "name_actuatoradr", summary["nu"])
+    tendons  = _names_from_adr(m, "name_tendonadr", summary["ntendon"])
+    if not any(tendons):
+        try:
+            import mujoco
+            tendons = [mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_TENDON, i) or f"tendon_{i}" for i in range(summary["ntendon"])]
+        except Exception:
+            tendons = []
+    bodies   = _collect_names(m, "body", summary["nbody"]) or _names_from_adr(m, "name_bodyadr", summary["nbody"])
+    geoms    = _collect_names(m, "geom", summary["ngeom"]) or _names_from_adr(m, "name_geomadr", summary["ngeom"])
 
     for fname, vals in {
         "joint_names.json": joints,
