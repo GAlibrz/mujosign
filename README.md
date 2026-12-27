@@ -8,9 +8,9 @@ Mujosign is a muscle-driven ASL fingerspelling and clinical impairment benchmark
 - **Simulation adapter** – `src/mujosign/sim_adapter.py` wraps MyoSuite 2/3 and exposes joint angles (including finger abduction), fingertip/palm frames, activations, and contacts.
 - **Scoring** – `src/mujosign/scoring.py` scores joint-angle error (including spread and wrist), fingertip/palm contact and distance, relative finger relations (crossed `R`, thumb-over/under), and mean-squared muscle effort.
 - **Solvers** – Coordinate descent (`fastpath`) and cross-entropy (`cem`). `scripts/solve_asl.py` solves letters in parallel.
-- **Word co-articulation** – `scripts/run_word.py` interpolates solved letters under muscle dynamics and logs accuracy, transition time, effort, and smoothness.
-- **Clinical impairment** – `scripts/impair_benchmark.py` applies sarcopenia, ulnar/median/radial palsy masks, and fatigue/activation caps, then writes failure/strain heatmaps.
-- **Headless rendering** – `scripts/render_benchmark.py` writes multi-view PNG/MP4 using MuJoCo EGL/OSMesa.
+- **Word co-articulation** – `scripts/run_word.py` interpolates solved letters under muscle dynamics, warm-starts each later letter from the live MuJoCo state, and logs accuracy, transition time, effort, and smoothness. `J`/`Z` play multi-keyframe trajectories.
+- **Clinical impairment** – `scripts/impair_benchmark.py` applies sarcopenia, ulnar/median/radial palsy masks, and fatigue/activation caps, warm-starts re-optimization from the healthy policy, and writes failure/strain/recovery heatmaps.
+- **Headless rendering** – `scripts/render_benchmark.py` writes palm-front, 3/4 oblique, and radial-side PNG/MP4 using MuJoCo EGL/OSMesa.
 - **RL training loop** – `scripts/train_rl_sac.py` trains SAC in `PoseActivationEnv`.
 
 ## Requirements
@@ -48,6 +48,8 @@ python scripts/solve_asl.py \
   --letters ABCDEFGHIKLMNOPQRSTUVWXY \
   --solver cem \
   --workers "$(nproc)" \
+  --refine-hard \
+  --include-dynamic \
   --out outputs/asl_solve
 ```
 
@@ -65,6 +67,8 @@ python scripts/impair_benchmark.py \
   --activations outputs/asl_solve \
   --conditions healthy,sarcopenia,ulnar_palsy,median_palsy,radial_palsy,fatigue_cap \
   --reopt \
+  --reopt-iters 25 \
+  --reopt-pop 40 \
   --out outputs/impairment
 ```
 

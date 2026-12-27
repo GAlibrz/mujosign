@@ -244,7 +244,7 @@
           "weight": 0.35
         },
         "wrist_yaw": {
-          "target": -15,
+          "target": -8,
           "tolerance": 20,
           "weight": 0.35
         }

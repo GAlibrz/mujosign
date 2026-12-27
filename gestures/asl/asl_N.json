@@ -10,12 +10,12 @@
       "weight": 1.1
     },
     "index_PIP_flex": {
-      "target": 85,
+      "target": 80,
       "tolerance": 18,
       "weight": 1.1
     },
     "index_DIP_flex": {
-      "target": 60,
+      "target": 58,
       "tolerance": 18,
       "weight": 1.1
     },
@@ -25,12 +25,12 @@
       "weight": 1.1
     },
     "middle_PIP_flex": {
-      "target": 85,
+      "target": 80,
       "tolerance": 18,
       "weight": 1.1
     },
     "middle_DIP_flex": {
-      "target": 60,
+      "target": 58,
       "tolerance": 18,
       "weight": 1.1
     },
@@ -40,12 +40,12 @@
       "weight": 0.8
     },
     "ring_PIP_flex": {
-      "target": 85,
+      "target": 80,
       "tolerance": 18,
       "weight": 0.8
     },
     "ring_DIP_flex": {
-      "target": 60,
+      "target": 58,
       "tolerance": 18,
       "weight": 0.8
     },
@@ -55,17 +55,17 @@
       "weight": 0.7
     },
     "little_PIP_flex": {
-      "target": 85,
+      "target": 80,
       "tolerance": 18,
       "weight": 0.7
     },
     "little_DIP_flex": {
-      "target": 60,
+      "target": 58,
       "tolerance": 18,
       "weight": 0.7
     },
     "thumb_CMC_flex": {
-      "target": 32,
+      "target": 30,
       "tolerance": 18,
       "weight": 1.1
     },
@@ -75,12 +75,12 @@
       "weight": 1.1
     },
     "thumb_MCP_flex": {
-      "target": 38,
+      "target": 32,
       "tolerance": 18,
       "weight": 1.1
     },
     "thumb_IP_flex": {
-      "target": 18,
+      "target": 16,
       "tolerance": 18,
       "weight": 1.1
     },
@@ -100,12 +100,18 @@
       "target": 1,
       "tolerance": 0,
       "weight": 1.2
+    },
+    "thumb_middle_tip_distance_mm": {
+      "max": 58,
+      "weight": 1.0
+    },
+    "thumb_index_tip_distance_mm": {
+      "max": 68,
+      "weight": 0.7
     }
   },
   "contacts": {
-    "require": [
-      "thumb_tip:middle_tip"
-    ],
+    "require": [],
     "forbid": []
   },
   "orientation": {

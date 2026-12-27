@@ -35,6 +35,11 @@ def main():
     ap.add_argument("--transition-steps", type=int, default=14)
     ap.add_argument("--out", default="outputs/words")
     ap.add_argument("--solve-missing", action="store_true", help="CEM-solve any letter missing from --activations")
+    ap.add_argument("--refine-transitions", action="store_true", default=True, help="Warm-start each letter from the live state")
+    ap.add_argument("--no-refine-transitions", action="store_false", dest="refine_transitions")
+    ap.add_argument("--refine-iters", type=int, default=8)
+    ap.add_argument("--refine-pop", type=int, default=16)
+    ap.add_argument("--release-steps", type=int, default=6)
     args = ap.parse_args()
 
     env, adapter = make_adapter(args.env_id)
@@ -52,6 +57,10 @@ def main():
             acts,
             hold_steps=args.hold_steps,
             transition_steps=args.transition_steps,
+            refine_transitions=args.refine_transitions,
+            refine_iters=args.refine_iters,
+            refine_pop=args.refine_pop,
+            release_steps=args.release_steps,
         )
         out_dir = Path(args.out)
         out_dir.mkdir(parents=True, exist_ok=True)

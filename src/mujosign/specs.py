@@ -52,6 +52,22 @@ def iter_asl_specs(letters: Optional[Iterable[str]] = None, root: Path = ASL_DIR
     return [load_asl_spec(L, root) for L in letters]
 
 
+def keyframe_spec(spec: Dict[str, Any], keyframe: Dict[str, Any]) -> Dict[str, Any]:
+    """Merge a dynamic keyframe onto a letter spec for scoring / solving."""
+    merged = dict(spec)
+    if keyframe.get("joints"):
+        merged["joints"] = dict(keyframe["joints"])
+    if "relations" in keyframe:
+        merged["relations"] = dict(keyframe.get("relations") or {})
+    if "contacts" in keyframe:
+        merged["contacts"] = dict(keyframe.get("contacts") or {})
+    if "orientation" in keyframe:
+        merged["orientation"] = dict(keyframe.get("orientation") or spec.get("orientation") or {})
+    if keyframe.get("notes"):
+        merged["notes"] = keyframe["notes"]
+    return merged
+
+
 def spec_for_letter_or_path(token: str) -> Dict[str, Any]:
     p = Path(token)
     if p.exists():

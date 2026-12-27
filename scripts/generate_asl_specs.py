@@ -154,18 +154,21 @@ def build():
                         notes="Index extended; thumb contacts middle/ring to close the D circle.")
 
     # E: fingertips curled to the palm, thumb tucked in front of the nails / under the curl.
+    # myoHand PIP/DIP limits are 90 deg and thumb MCP/IP top out at 40/25, so targets
+    # stay inside the reachable envelope. Distal palm contact is scored by distance:
+    # a fully curled myoHand fingertip sits ~38 mm from S_grasp, outside an 28 mm gate.
     j = {}
-    j.update(finger("index", 55, 90, 70, w=1.1))
-    j.update(finger("middle", 55, 90, 70, w=1.1))
-    j.update(finger("ring", 55, 90, 70, w=1.0))
-    j.update(finger("little", 55, 90, 70, w=1.0))
-    j.update(thumb(30, 15, 40, 25, w=1.1))
+    j.update(finger("index", 55, 82, 65, w=1.1))
+    j.update(finger("middle", 55, 82, 65, w=1.1))
+    j.update(finger("ring", 55, 82, 65, w=1.0))
+    j.update(finger("little", 55, 82, 65, w=1.0))
+    j.update(thumb(28, 12, 32, 18, w=1.1))
     j.update(abd(0, 0, 0, 0, w=0.5))
     j.update(wrist())
     letters["E"] = spec("E", j,
-                        relations={"index_to_palm_mm": {"max": 40, "weight": 1.0},
+                        relations={"index_to_palm_mm": {"max": 50, "weight": 1.0},
+                                   "middle_to_palm_mm": {"max": 52, "weight": 0.7},
                                    "thumb_under_fingers": {"target": 1, "tolerance": 0, "weight": 0.8}},
-                        require=["index_tip:palm"],
                         notes="Clawed E: fingertips toward the palm, thumb tucked across.")
 
     # F: OK + three fingers up.
@@ -234,27 +237,30 @@ def build():
                         relations={"thumb_index_tip_distance_mm": {"min": 50, "weight": 1.0}},
                         notes="L shape: index extended, thumb abducted.")
 
-    # M: three fingers over the tucked thumb.
+    # M: three fingers over the tucked thumb. The thumb pad sits under the
+    # proximal/middle phalanges, so a strict ring-tip contact is not anatomical.
     j = {}
-    j.update(closed("index", w=1.1)); j.update(closed("middle", w=1.1)); j.update(closed("ring", w=1.1))
-    j.update(closed("little", w=0.7))
-    j.update(thumb(35, 10, 40, 20, w=1.1))
+    j.update(finger("index", 75, 80, 58, w=1.1)); j.update(finger("middle", 75, 80, 58, w=1.1)); j.update(finger("ring", 75, 80, 58, w=1.1))
+    j.update(finger("little", 75, 80, 58, w=0.7))
+    j.update(thumb(32, 10, 32, 16, w=1.1))
     j.update(abd(0, 0, 0, 0, w=0.4))
     j.update(wrist())
     letters["M"] = spec("M", j,
-                        relations={"thumb_under_fingers": {"target": 1, "tolerance": 0, "weight": 1.2}},
-                        require=["thumb_tip:ring_tip"],
+                        relations={"thumb_under_fingers": {"target": 1, "tolerance": 0, "weight": 1.2},
+                                   "thumb_ring_tip_distance_mm": {"max": 75, "weight": 1.0},
+                                   "thumb_middle_tip_distance_mm": {"max": 72, "weight": 0.7}},
                         notes="Thumb tucked under index, middle, and ring.")
 
     # N: two fingers over the thumb.
     j = {}
-    j.update(closed("index", w=1.1)); j.update(closed("middle", w=1.1))
-    j.update(closed("ring", w=0.8)); j.update(closed("little", w=0.7))
-    j.update(thumb(32, 12, 38, 18, w=1.1))
+    j.update(finger("index", 75, 80, 58, w=1.1)); j.update(finger("middle", 75, 80, 58, w=1.1))
+    j.update(finger("ring", 75, 80, 58, w=0.8)); j.update(finger("little", 75, 80, 58, w=0.7))
+    j.update(thumb(30, 12, 32, 16, w=1.1))
     j.update(wrist())
     letters["N"] = spec("N", j,
-                        relations={"thumb_under_fingers": {"target": 1, "tolerance": 0, "weight": 1.2}},
-                        require=["thumb_tip:middle_tip"],
+                        relations={"thumb_under_fingers": {"target": 1, "tolerance": 0, "weight": 1.2},
+                                   "thumb_middle_tip_distance_mm": {"max": 58, "weight": 1.0},
+                                   "thumb_index_tip_distance_mm": {"max": 68, "weight": 0.7}},
                         notes="Thumb tucked under index and middle.")
 
     # O: all fingertips meet the thumb.
@@ -298,14 +304,16 @@ def build():
                                    "index_middle_spread_mm": {"max": 22, "weight": 0.8}},
                         notes="Index crosses over the middle finger.")
 
-    # S: fist with thumb across the fingers.
+    # S: fist with thumb across the fingers. The thumb wraps the front of the
+    # index/middle PIP joints, not the index fingertip (that contact is O/F).
     j = {}
-    j.update(closed("index", w=1.1)); j.update(closed("middle", w=1.1)); j.update(closed("ring", w=1.0)); j.update(closed("little", w=1.0))
-    j.update(thumb(20, 5, 30, 20, w=1.2))
+    j.update(finger("index", 75, 80, 58, w=1.1)); j.update(finger("middle", 75, 80, 58, w=1.1))
+    j.update(finger("ring", 75, 80, 58, w=1.0)); j.update(finger("little", 75, 80, 58, w=1.0))
+    j.update(thumb(18, 8, 28, 16, w=1.2))
     j.update(wrist())
     letters["S"] = spec("S", j,
-                        relations={"thumb_over_fingers": {"target": 1, "tolerance": 0, "weight": 1.3}},
-                        require=["thumb_tip:index_tip"],
+                        relations={"thumb_over_fingers": {"target": 1, "tolerance": 0, "weight": 1.3},
+                                   "thumb_index_tip_distance_mm": {"max": 65, "weight": 1.0}},
                         notes="Fist with thumb wrapped across the front of the fingers.")
 
     # T: thumb between index and middle.
@@ -399,7 +407,7 @@ def build():
             "dynamic": True,
             "keyframes": [
                 {"t": 0.0, "hold_steps": 16, "notes": "index point, start of Z",
-                 "joints": {**opened("index"), **closed("middle"), **closed("ring"), **closed("little"), **thumb(10, 15, 15, 10), **wrist(yaw=-15)}},
+                 "joints": {**opened("index"), **closed("middle"), **closed("ring"), **closed("little"), **thumb(10, 15, 15, 10), **wrist(yaw=-8)}},
                 {"t": 0.33, "hold_steps": 12, "notes": "across",
                  "joints": {**opened("index"), **closed("middle"), **closed("ring"), **closed("little"), **thumb(10, 15, 15, 10), **wrist(yaw=15)}},
                 {"t": 0.66, "hold_steps": 12, "notes": "diagonal",

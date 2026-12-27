@@ -132,6 +132,15 @@ class ImpairedEnv:
         return self._wrapped.observation_space
 
 
+def adaptation_recovery(replay_score: float, adapted_score: float) -> float:
+    """Fractional recovery of naive impaired replay: (replay - adapted) / replay."""
+    replay = float(replay_score)
+    adapted = float(adapted_score)
+    if replay <= 1e-9:
+        return 0.0
+    return (replay - adapted) / replay
+
+
 def make_impaired_env(env_id: str, config: ImpairmentConfig):
     import gymnasium as gym
     import myosuite  # noqa: F401
