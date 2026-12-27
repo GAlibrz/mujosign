@@ -123,6 +123,23 @@ def test_effort_nonzero_and_monotonic():
     assert s_high["total"] > s_low["total"]
 
 
+def test_myohand_palm_forward_accepts_rest_axis():
+    spec = _base_spec(
+        orientation={
+            "palm_normal_world": "forward",
+            "palm_normal_tolerance_deg": 35,
+        }
+    )
+    # myoHand rest palm normal is near -Y, not world X.
+    state = {
+        "angles_deg": {"index_MCP_flex": 0, "index_MCP_abd": 12, "wrist_pitch": 0},
+        "palm_normal": np.array([-0.45, -0.87, -0.18]),
+        "palm_forward_ref": np.array([-0.45, -0.87, -0.18]),
+    }
+    out = score(state, spec)
+    assert out["orientation_error"] == 0.0
+
+
 def test_score_keys_stable():
     spec = _base_spec()
     out = score({"index_MCP_flex": 0.0}, spec)

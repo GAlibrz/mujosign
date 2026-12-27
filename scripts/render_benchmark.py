@@ -69,6 +69,9 @@ def main():
             frame = render_multiview(adapter, width=args.width, height=args.height)
             save_png(out_dir / f"{letter}_{args.condition}.png", frame)
             save_png(out_dir / f"{letter}_{args.condition}_top.png", render_frame(adapter, camera="hand_top", width=args.width, height=args.height))
+            save_png(out_dir / f"{letter}_{args.condition}_palm.png", render_frame(adapter, camera="hand_palm", width=args.width, height=args.height))
+            save_png(out_dir / f"{letter}_{args.condition}_oblique.png", render_frame(adapter, camera="hand_oblique", width=args.width, height=args.height))
+            save_png(out_dir / f"{letter}_{args.condition}_radial.png", render_frame(adapter, camera="hand_side", width=args.width, height=args.height))
             if args.mp4:
                 frames = rollout_frames(adapter, acts[letter], steps=args.steps, width=args.width, height=args.height)
                 save_mp4(out_dir / f"{letter}_{args.condition}.mp4", frames, fps=20)

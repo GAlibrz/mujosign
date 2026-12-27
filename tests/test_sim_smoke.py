@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 import os
 
+os.environ.setdefault("MUJOCO_GL", "osmesa")
+
 import numpy as np
 import pytest
 

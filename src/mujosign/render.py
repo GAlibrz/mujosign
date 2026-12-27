@@ -8,7 +8,15 @@ from typing import Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-DEFAULT_CAMERAS = ("hand_palm", "hand_top", "hand_side", "hand_oblique")
+DEFAULT_CAMERAS = ("hand_palm", "hand_oblique", "hand_side", "hand_top")
+# Readable ASL views on myoHandPoseFixed-v0. Azimuth/elevation were chosen so
+# the palm, a 3/4 oblique, and the radial (thumb) side stay in frame.
+VIEW_PRESETS = {
+    "hand_palm": dict(azimuth=128.0, elevation=-12.0, distance=0.23),
+    "hand_oblique": dict(azimuth=152.0, elevation=-20.0, distance=0.23),
+    "hand_side": dict(azimuth=38.0, elevation=-16.0, distance=0.24),
+    "hand_top": dict(azimuth=118.0, elevation=-32.0, distance=0.24),
+}
 
 
 def configure_headless_gl(backend: Optional[str] = None) -> str:
@@ -41,9 +49,9 @@ def _boost_lighting(model) -> None:
     if vis is None:
         return
     head = vis.headlight
-    head.ambient[:] = np.maximum(head.ambient, 0.55)
-    head.diffuse[:] = np.maximum(head.diffuse, 0.75)
-    head.specular[:] = np.maximum(head.specular, 0.25)
+    head.ambient[:] = np.maximum(head.ambient, 0.70)
+    head.diffuse[:] = np.maximum(head.diffuse, 0.90)
+    head.specular[:] = np.maximum(head.specular, 0.30)
 
 
 def make_hand_camera(model, data, *, azimuth: float = 115.0, elevation: float = -18.0, distance: float = 0.38):
@@ -76,12 +84,7 @@ def make_hand_camera(model, data, *, azimuth: float = 115.0, elevation: float = 
     return cam
 
 
-_VIEW_CAMERAS = {
-    "hand_top": dict(azimuth=90.0, elevation=-80.0, distance=0.22),
-    "hand_palm": dict(azimuth=115.0, elevation=-12.0, distance=0.22),
-    "hand_side": dict(azimuth=20.0, elevation=-8.0, distance=0.24),
-    "hand_oblique": dict(azimuth=150.0, elevation=-25.0, distance=0.23),
-}
+_VIEW_CAMERAS = dict(VIEW_PRESETS)
 
 
 def render_frame(
@@ -127,7 +130,11 @@ def render_multiview(
     tiles = []
     available = set(list_cameras(_model_data(env_or_adapter)[0]))
     for cam in cameras:
-        if cam in _VIEW_CAMERAS or cam in available:
+        # Prefer the free-camera ASL presets even when the MJCF also defines
+        # a camera with the same name (the named `hand_top` is edge-on).
+        if cam in _VIEW_CAMERAS:
+            use = cam
+        elif cam in available:
             use = cam
         else:
             use = "hand_palm"
@@ -180,7 +187,7 @@ def rollout_frames(
     excitations: np.ndarray,
     *,
     steps: int = 40,
-    camera: str = "hand_top",
+    camera: str = "hand_palm",
     width: int = 480,
     height: int = 360,
     stride: int = 2,

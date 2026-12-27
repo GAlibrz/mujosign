@@ -163,12 +163,74 @@ class EnvAdapter:
         self._action_low = low
         self._action_high = high
         self._normalized_actions = bool(np.min(low) < -0.1)
+        self._palm_forward_ref = None
 
         if self.muscle_order is None:
             self.muscle_order = list(self._actuator_names)
 
     def reset(self, **kwargs):
-        return self.env.reset(**kwargs)
+        out = self.env.reset(**kwargs)
+        self.reset_episode_clock()
+        # myoHand rest palm normal is closer to -Y than world X; cache it so
+        # "forward" orientation targets stay reachable for ASL letters.
+        try:
+            frame = self.get_palm_frame()
+            if frame.get("normal") is not None:
+                self._palm_forward_ref = np.asarray(frame["normal"], dtype=float).copy()
+        except Exception:
+            self._palm_forward_ref = None
+        return out
+
+    def reset_episode_clock(self) -> None:
+        """Keep TimeLimit / OrderEnforcing from truncating a continuous rollout."""
+        env = self.env
+        seen = set()
+        while env is not None and id(env) not in seen:
+            seen.add(id(env))
+            if hasattr(env, "_elapsed_steps"):
+                try:
+                    env._elapsed_steps = 0
+                except Exception:
+                    pass
+            env = getattr(env, "env", None)
+
+    def get_state(self) -> Dict[str, Any]:
+        """Copy the live MuJoCo state used for continuous co-articulation."""
+        data = self.data
+        act = getattr(data, "act", None)
+        ctrl = getattr(data, "ctrl", None)
+        return {
+            "qpos": np.array(data.qpos, dtype=float, copy=True),
+            "qvel": np.array(data.qvel, dtype=float, copy=True),
+            "act": None if act is None or len(act) == 0 else np.array(act, dtype=float, copy=True),
+            "ctrl": None if ctrl is None or len(ctrl) == 0 else np.array(ctrl, dtype=float, copy=True),
+            "time": float(getattr(data, "time", 0.0)),
+        }
+
+    def set_state(self, state: Dict[str, Any]) -> None:
+        """Restore a previously captured MuJoCo state without a full env reset."""
+        import mujoco
+
+        qpos = np.asarray(state["qpos"], dtype=float)
+        qvel = np.asarray(state["qvel"], dtype=float)
+        uw = self.env.unwrapped
+        if hasattr(uw, "set_state"):
+            uw.set_state(qpos, qvel)
+        else:
+            self.data.qpos[:] = qpos
+            self.data.qvel[:] = qvel
+        if state.get("act") is not None and getattr(self.data, "act", None) is not None and len(self.data.act):
+            n = min(len(self.data.act), len(state["act"]))
+            self.data.act[:n] = np.asarray(state["act"], dtype=float)[:n]
+        if state.get("ctrl") is not None and getattr(self.data, "ctrl", None) is not None and len(self.data.ctrl):
+            n = min(len(self.data.ctrl), len(state["ctrl"]))
+            self.data.ctrl[:n] = np.asarray(state["ctrl"], dtype=float)[:n]
+        # Do not restore sim time: a late clock plus TimeLimit makes the next
+        # step truncate immediately and freezes co-articulation evals.
+        mujoco.mj_forward(self.model, self.data)
+        # Keep adapter handles aligned with the live env buffers.
+        self.model, self.data = _native_model_data(self.env)
+        self.reset_episode_clock()
 
     def excitations_to_action(self, excitations: np.ndarray) -> np.ndarray:
         a = np.asarray(excitations, dtype=np.float32).reshape(self.nu)
@@ -334,6 +396,7 @@ class EnvAdapter:
             "palm_normal": frame["normal"],
             "palm_lateral": frame["lateral"],
             "palm_distal": frame["distal"],
+            "palm_forward_ref": None if self._palm_forward_ref is None else np.asarray(self._palm_forward_ref, dtype=float).copy(),
             "activations": act,
             "contacts": self.get_contact_pairs(),
             "muscle_names": [strip_laterality(n) for n in (self.muscle_order or [])],

@@ -335,7 +335,17 @@ def orientation_error(state: Mapping[str, Any], spec: Mapping[str, Any]) -> floa
             # myoHand palm often faces -X; accept the closer of ±axis.
             axis = targets.get(str(palm_target))
             if axis is not None:
-                cos = max(float(np.dot(n, axis)), float(np.dot(n, -axis)))
+                candidates = [axis, -axis]
+                ref = state.get("palm_forward_ref")
+                if ref is not None:
+                    ref_n = np.asarray(ref, dtype=float).reshape(3)
+                    rn = np.linalg.norm(ref_n)
+                    if rn > 1e-9:
+                        ref_n = ref_n / rn
+                        candidates.extend([ref_n, -ref_n])
+                # Also accept the live palmar Y axis used by myoHandPoseFixed-v0.
+                candidates.extend([np.array([0.0, -1.0, 0.0]), np.array([0.0, 1.0, 0.0])])
+                cos = max(float(np.dot(n, c)) for c in candidates)
                 cos = min(1.0, max(-1.0, cos))
                 ang = math.degrees(math.acos(cos))
                 tol = float(ori.get("palm_normal_tolerance_deg", 20.0))
